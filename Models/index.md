@@ -10,7 +10,7 @@ Nuria Lorente Simon O'Toole and James Tocknell spent some time at the whiteboard
 * **User Model:** the per-project model of how users (i.e. Researchers) interact with access control, auth(n/z). This will likely be derived from a global models for users in FAIMS.
 
 Here's the whiteboard of how they are related:
-![Photo of whiteboard session](./first_whiteboard_model_session.jpg)
+![Photo of whiteboard session](images/first_whiteboard_model_session.jpg)
 
 Both the Project Model (the what) and the GUI Model (the how) are needed to specify the forms that make up a project (a "module" in FAIMS 2.6 parlance). The Project Module specifies the properties of the type of the data, and how to validate the researcher input. The individual Project Model and GUI Model for a particular project both need to be directly encoded into the database (as both are created and modified by the project lead), so that such information can be propagated between devices (the Data Model is abstract, and set by the developers, and hence does not need to be directly encoded into the database).
 
