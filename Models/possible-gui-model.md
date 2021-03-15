@@ -1,4 +1,4 @@
-# Sketch of GUI model
+# Sketch of GUI Specification
 
 ```json
 {
