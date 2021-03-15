@@ -1,4 +1,4 @@
-# Oral History Project Model
+# Oral History Project Specification
 
 ```json
 {
