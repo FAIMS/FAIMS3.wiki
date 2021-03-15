@@ -1,4 +1,4 @@
-# A possible Project Model system
+# A possible Project Specification system
 
 We're going to use the following conventions for this system:
 
