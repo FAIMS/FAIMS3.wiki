@@ -41,7 +41,7 @@
   },
   "types": {
     "Interview": {
-      "super-types": ["Class"]
+      "super-types": ["Class"],
       "additional-members": {
         "interviewer": "Interviewer",
         "location": "Location",
@@ -61,7 +61,7 @@
       "super-types": ["faims-attach::AudioRecording"]
     },
     "Participant": {
-      "super-types": ["Class"]
+      "super-types": ["Class"],
       "additional-members": {
         "notes": "faims-core::String",
         "participant-details": "ParticipantDetails",
@@ -69,7 +69,7 @@
       }
     }
     "ParticipantDetails": {
-      "super-types": ["Class"]
+      "super-types": ["Class"],
       "additional-members": {
         "name": "faims-person::Name",
         "gender": "faims-person::Gender",
@@ -77,7 +77,7 @@
       }
     },
     "InterviewQA": {
-      "super-types": ["Class"]
+      "super-types": ["Class"],
       "additional-members": {
         "mother": "MotherDetails",
         "father": "FatherDetails",
@@ -89,18 +89,18 @@
       }
     },
     "MotherDetails": {
-      "super-types": ["Class"]
+      "super-types": ["Class"],
       "additional-members": {
         "birth-region": "BirthRegion",
         "birth-village": "faims-core::String",
         "did-migrate": "DidMigrate",
         "migration-time": "faims-core::String",
-        "had-occupation": "HadOccupation,
+        "had-occupation": "HadOccupation",
         "occupation": "faims-core::String"
       }
     },
     "FatherDetails": {
-      "super-types": ["Class"]
+      "super-types": ["Class"],
       "additional-members": {
         "birth-region": "BirthRegion",
         "birth-village": "faims-core::String",
@@ -110,14 +110,14 @@
       }
     },
     "ParentLocation": {
-      "super-types": ["Class"]
+      "super-types": ["Class"],
       "additional-members": {
         "state": "State",
         "city": "faims-core::String"
       }
     },
     "BirthLocation": {
-      "super-types": ["Class"]
+      "super-types": ["Class"],
       "additional-members": {
         "state": "State",
         "city": "faims-core::String"
