@@ -1,6 +1,6 @@
 # Oral History Project Specification
 
-```json
+```jsonc
 {
   "namespace": "oral-history",
   "constants": {

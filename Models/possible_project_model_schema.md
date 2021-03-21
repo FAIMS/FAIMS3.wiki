@@ -10,7 +10,7 @@ We're going to use the following conventions for this system:
 * Settings for the type (need a better term here also) use kebab case e.g. `"super-types"`
 
 An example document follows:
-```json
+```jsonc
 {
   "namespace": "faims-core",
   "constants": {

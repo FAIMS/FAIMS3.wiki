@@ -1,6 +1,6 @@
 # Sketch of GUI Specification
 
-```json
+```jsonc
 {
   "fields": [
     {
