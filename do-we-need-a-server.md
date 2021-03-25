@@ -3,7 +3,7 @@
 
 **TL;DR: It is highly unlikely that we can get away with not having a
 server, as we have not yet found a technology stack that works without a
-server. It\'s probably better to assume we need a server to set up
+server. It's probably better to assume we need a server to set up
 connections between clients, and further explore a true peer-to-peer
 system later.**
 
@@ -38,10 +38,10 @@ WebRTC
 ------
 
 WebRTC seems like the best option: wide support, somewhat standard
-(there are polyfills which cover systems which don\'t match the
-standard), peer-to-peer. However, it\'s not entirely clear how to do the
+(there are polyfills which cover systems which don't match the
+standard), peer-to-peer. However, it's not entirely clear how to do the
 initial setup without a server (as most examples are trying to handle
-communicating over NAT, which hopefully we don\'t need to worry about).
+communicating over NAT, which hopefully we don't need to worry about).
 WebRTC is the most promising option.
 
 -   [WebRTC on MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API)
@@ -50,11 +50,11 @@ WebRTC is the most promising option.
 
 -   [WebRTC helper lib, has server linked](https://peerjs.com/) (PeerJS)
 
-Multicast (mDNS or something else\...)
+Multicast (mDNS or something else...)
 --------------------------------------
 
 Lots of discussion around doing this in browsers online, however
-there\'s no current implemented standard (that I\'ve found), so likely
+there's no current implemented standard (that I've found), so likely
 lots of issues if we tried to do this. If WebRTC fails, this could be a
 fallback option, but likely a time sink. On mobile devices where we have
 more access to networking, this is probably a viable option.
@@ -66,7 +66,7 @@ Possible System Structure
 =========================
 
 Let us take the following as starting requirements for our system---we
-will relax these, and note when we do, but we\'re going to start with
+will relax these, and note when we do, but we're going to start with
 the most restrictive set of requirements:
 
 -   There is no server which stores field data, syncs data between
@@ -85,7 +85,7 @@ the most restrictive set of requirements:
     management](https://confluence.aao.org.au/pages/viewpage.action?pageId=77038510)).
 
 We will also assume that in terms of weighting what we do not want a
-server to do, storage \> syncing \> discovery (as the former depends on
+server to do, storage > syncing > discovery (as the former depends on
 the latter).
 
 First, we note that *unless we do get WebRTC working without a server on
@@ -104,8 +104,8 @@ How then should our peer discovery work with the server(s)? Either we
 hardcode a DNS name and/or IP into the app, or let the user enter the
 details. The latter does require the user to have some technical
 knowledge, but possibly we can reduce the barriers by providing some
-default options (i.e. \"Android hotspot\", \"iPhone/iPad hotspot\",
-\"Mac hotspot\"). We could let mobile devices do peer-to-peer discovery
+default options (i.e. "Android hotspot", "iPhone/iPad hotspot",
+"Mac hotspot"). We could let mobile devices do peer-to-peer discovery
 independently of laptop browsers (e.g. using mDNS, which is widely
 supported on all OSes apart from Windows), but this seems to be a
 value-add, rather than a way to avoid having a server.
@@ -113,7 +113,7 @@ value-add, rather than a way to avoid having a server.
 If we do have a custom device (e.g. RPi), we can both set up the network
 with reasonable network defaults, have a DNS/IP specifically for the
 discovery server, and avoid the need for platform-specific code (for
-syncing). This is probably also the most reliable option (we shouldn\'t
+syncing). This is probably also the most reliable option (we shouldn't
 need to worry about the device standing by/low power mode, we have full
 permissions to install/update software etc.). **In effect, unless WebRTC
 can be done completely peer-to-peer, every alternative must be weighed
@@ -130,12 +130,11 @@ The next step down from the custom device is to either:
 
 Given the preference to have a single language (as much as possible) for
 the whole system, the laptop server seems like the better option (and
-then can be reused for the custom device). Given we\'d want this to run
-on as many different systems as possible, we\'d likely look at running
+then can be reused for the custom device). Given we'd want this to run
+on as many different systems as possible, we'd likely look at running
 the system in docker. However, this assumes users have permission to
-install docker/software in general. Referencing [Networking setup for
-FAIMS](https://confluence.aao.org.au/display/FAIMS/Networking+setup+for+FAIMS),
-the preference for systems would be Unix/Linux \> MacOS \> Windows
+install docker/software in general. Referencing [Networking setup for FAIMS](./networking-setup-for-faims.md),
+the preference for systems would be Unix/Linux > MacOS > Windows
 (based on the fact that setup would be easier if the system running the
 server was also providing the WiFi networking). There are definite
 questions about reliability here (given the diversity of devices
@@ -147,7 +146,7 @@ will be much reduced.
 **Summary:** server provides discovery, syncing and data transfer is
 peer-to-peer.
 
-Possible issue - what if we can\'t sync peer-to-peer?
+Possible issue - what if we can't sync peer-to-peer?
 -----------------------------------------------------
 
 The above assumes we can sync data peer-to-peer (either with pouch
@@ -155,7 +154,7 @@ natively supporting this, or via WebRTC). If we **cannot** get this to
 work (either we have issues with pouch or we cannot get WebRTC and pouch
 to work together), then we are going to need the server to also perform
 the syncing between devices. Exactly how to do this best (e.g. do we run
-pouch or couch) needs thought, but ideally syncing via the server isn\'t
+pouch or couch) needs thought, but ideally syncing via the server isn't
 needed.
 
 Possible issue - what if peers cannot check each other?
