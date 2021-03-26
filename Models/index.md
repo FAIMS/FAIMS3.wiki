@@ -18,3 +18,5 @@ James has tried using https://typeschema.org/ to encode the Project Specificatio
 
 James also had a vague stab at a [GUI model system](./possible-gui-model.md),
 though this is a very rough version.
+
+Aidan has added examples for what he envisions the data to look like [here](./possible_data_model_schema.md), with [oral history example](./oral-history-data-example.md). Aidan has also added onto the project model where he has seen deficiencies
