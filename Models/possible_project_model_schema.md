@@ -55,8 +55,9 @@ Some settings on types we may want are:
 * "additional-members": additional members that the subtype has (by default this is an empty array)
 * "removed-members": members that super types have which this type should not have (this seems like a red flag to James Tocknell - I'm putting this here as a discussion point).
 * "allowed-values": a list of values this type can have
-* "nullable": can the type have the value of null (maybe redundant with Option type...).
-* "default-value": the default value of the type (needed for migrating with a new field/member)
+* "recommended": the type should have a value other than default (stored as null). Warns the user if it's not present. by default this is true
+* "required": the type *must* have a value other than default (stored as null). Warns the user if it's not present. by default this is false
+* "migrate-as": the default value of the type (needed for migrating with a new field/member)
 * "constraints": the constraints on the type (if we put this on the type, not on the Data Model).
 * "metadata-here": List of metadata names defining if a metadata's value is allowed to be set for the current type. Defaults to the true for primitive types, false for compound types.
 * "metadata-members": For each metadata, defines if metadata should be settable on members of the current type. true/false are a substitute for array of all members/empty array. `{"Annotation": true, "Certainty": ["birthdate"]}`. Defaults to true for all metadatas. (Meaningless for primitive/non-compound types)
