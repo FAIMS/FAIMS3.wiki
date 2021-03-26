@@ -111,6 +111,13 @@
     },
     "ParentLocation": {
       "super-types": ["Class"],
+      // People can be unsure about locations in general
+      "metadata-here": {
+        "Certainty": true
+      },
+      "metadata-members": {
+        "Certainty": false
+      },
       "additional-members": {
         "state": "State",
         "city": "faims-core::String"
@@ -118,6 +125,13 @@
     },
     "BirthLocation": {
       "super-types": ["Class"],
+      // People can be unsure about locations in general
+      "metadata-here": {
+        "Certainty": true
+      },
+      "metadata-members": {
+        "Certainty": false
+      },
       "additional-members": {
         "state": "State",
         "city": "faims-core::String"
