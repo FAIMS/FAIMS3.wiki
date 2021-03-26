@@ -14,18 +14,18 @@ An example document follows:
 {
   "namespace": "faims-core",
   "constants": {
-    "CONSTANT1": 1 # could also be "CONSTANT1": "Number(1)"
+    "CONSTANT1": 1 // could also be "CONSTANT1": "Number(1)"
   },
   "types": {
     "Number": {
       "super-types": []
-    }
+    },
     "Integer": {
-      "super-types": ["Number"] # could also be "super-types": ["faims-core::Number"]
+      "super-types": ["Number"] // could also be "super-types": ["faims-core::Number"]
     }
   },
   "named-constraints": {
-    # need good example...
+    // need good example...
   },
   "globals": {
     "Comment": {

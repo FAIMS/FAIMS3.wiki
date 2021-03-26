@@ -67,7 +67,7 @@
         "participant-details": "ParticipantDetails",
         "interview-qa": "InterviewQA"
       }
-    }
+    },
     "ParticipantDetails": {
       "super-types": ["Class"],
       "additional-members": {
@@ -130,20 +130,20 @@
         "school-city": "faims-core::String",
         "university": "faims-core::String"
       }
-    }
+    },
     "State": {
       "super-types": ["faims-core::String"],
       "allowed-values": "AUSTRALIAN_STATES"
-    }
+    },
     "BirthRegion": {
       "super-types": ["faims-core::String"],
       "allowed-values": "GREEK_REGIONS"
     },
-    "DidMigrate":
+    "DidMigrate": {
       "super-types": ["faims-core::String"],
       "allowed-values": "MIGRATED"
     },
-    "HadOccupation":
+    "HadOccupation": {
       "super-types": ["faims-core::String"],
       "allowed-values": "HAD_OCCUPATION"
     },
