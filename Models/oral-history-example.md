@@ -88,26 +88,24 @@
         "discrimination": "Discrimination"
       }
     },
-    "MotherDetails": {
+    "Parent": {
       "super-types": ["Class"],
       "additional-members": {
         "birth-region": "BirthRegion",
         "birth-village": "faims-core::String",
         "did-migrate": "DidMigrate",
         "migration-time": "faims-core::String",
-        "had-occupation": "HadOccupation",
         "occupation": "faims-core::String"
       }
     },
-    "FatherDetails": {
-      "super-types": ["Class"],
+    "MotherDetails": {
+      "super-types": ["Parent"],
       "additional-members": {
-        "birth-region": "BirthRegion",
-        "birth-village": "faims-core::String",
-        "did-migrate": "DidMigrate",
-        "migration-time": "faims-core::String",
-        "occupation": "faims-core::String"
+        "had-occupation": "HadOccupation",
       }
+    },
+    "FatherDetails": {
+      "super-types": ["Parent"],
     },
     "ParentLocation": {
       "super-types": ["Class"],
