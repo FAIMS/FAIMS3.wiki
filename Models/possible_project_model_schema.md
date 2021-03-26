@@ -3,7 +3,7 @@
 We're going to use the following conventions for this system:
 
 * An all-caps name refers to a constant e.g. `"MAX_ENTRIES"`
-* A title case name refers to a type e.g. `"Integer"`, `"String"` or `"Bone"` (note that this type is not the same as a JSON or JavaScript type) or a 'global' metadata tag e.g. `"Annotation"` or `"Certainty"`
+* A title case name refers to a type e.g. `"Integer"`, `"String"` or `"Bone"` (note that this type is not the same as a JSON or JavaScript type) or a metadata tag e.g. `"Annotation"` or `"Certainty"`
 * Members (need a better term here) of a type will use snake-case e.g. `"creek_name"`
 * Named constraints (if we need them) use camel case e.g. `"inSouthernHemisphere"`
 * Namespaces are denoted by "::" e.g. `"faims-core::Integer"`
@@ -27,7 +27,7 @@ An example document follows:
   "named-constraints": {
     // need good example...
   },
-  "globals": {
+  "metas": {
     "Comment": {
       "type": "faims-core::String",
       "default": ""
@@ -58,7 +58,10 @@ Some settings on types we may want are:
 * "nullable": can the type have the value of null (maybe redundant with Option type...).
 * "default-value": the default value of the type (needed for migrating with a new field/member)
 * "constraints": the constraints on the type (if we put this on the type, not on the Data Model).
-* "globals": the list of globals allowed on a field and its sub-fields
+* "metadata-here": List of metadata names defining if a metadata's value is allowed to be set for the current type. Defaults to the true for primitive types, false for compound types.
+* "metadata-members": For each metadata, defines if metadata should be settable on members of the current type. true/false are a substitute for array of all members/empty array. `{"Annotation": true, "Certainty": ["birthdate"]}`. Defaults to true for all metadatas. (Meaningless for primitive/non-compound types)
+* With metadata-here set to *true*, it is probable the user doesn't want metadata on subcomponents, so metadata-here should default to false *in the gui*, and visa versa. if metadata-here is *false*
+    
 
 
 Currently I'm using "Type(value,...)" all over the place, it would be useful to find a nice was to write this in a more expanded JSON form (rather than the custom DSL I've got currently...).

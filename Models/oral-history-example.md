@@ -156,7 +156,7 @@
       ]
     }
   },
-  "globals": {
+  "metas": {
     "Certainty": {
       "type": "faims-core::Real",
       "default-value": 1.0

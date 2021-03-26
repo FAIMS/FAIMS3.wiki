@@ -13,7 +13,7 @@
     },
     ...
   ],
-  "globals": [
+  "metas": [
     {
       "metadata-name": "metadata-name-from-project-model", // What the metadata is called in the project model. E.g. "annotation" or "certainty"
       "global-id": "a-metadata-id",
