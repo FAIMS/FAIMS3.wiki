@@ -87,6 +87,34 @@ define differently namespace'd types.)
         "discrimination": "Yes"
       }
     }
+  },
+  "globals": {
+    "Annotation": {
+      /* These keys are https://tools.ietf.org/html/rfc6901 JSON Pointers 
+       * 
+       * (We aren't using JSONPaths because, as far as I can tell, they aren't properly standardized,
+       * They are too powerful (We don't need multiple objects from 1 path) and allows for the 
+       * possibility of 2 "Certainty" values to apply to the exact same data
+
+       * How JSON pointers work:
+       *     Escapes: ~0 becomes '~', and ~1 becomes '/' 
+       *     /path/to/array[number] only supports decimal numbers, not hexadecimal, negatives or reals.
+       *     Unicode normalisation is NOT PERFORMED to match the pointer.
+       *         This should pose no problems, as long as any normalisation of the data
+       *         or the globals is done at the same time. I.e. in the same document
+
+       * How we're 'violating' the JSON pointers spec:
+       *     /path/to/array[-] indicies are NOT supported.
+       *     These paths start from the "data" subdocument. e.g. "/participant/notes" 
+       *         as one of these elements actually refers to "/data/participant/notes" of this DB doc.
+       */
+      "/participant/participant-details/name": "What a nice name", // Since the "annotation" global is defined as a faims-core::String
+    },
+    "Certainty": {
+      // Note how we don't just annotate the 'leaves', but compound class types as well:
+      // This may prove to be the wrong way to go about things.
+      "/participant/interview-qa/father": 0.7
+    }
   }
 }
 ```

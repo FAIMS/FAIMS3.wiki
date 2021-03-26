@@ -155,6 +155,16 @@
         "N/A"
       ]
     }
+  },
+  "globals": {
+    "Certainty": {
+      "type": "faims-core::Real",
+      "default-value": 1.0
+    },
+    "Annotation": {
+      "type": "faims-core::String",
+      "default-value": ""
+    }
   }
 }
 ```

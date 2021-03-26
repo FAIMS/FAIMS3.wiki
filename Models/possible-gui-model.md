@@ -13,6 +13,17 @@
     },
     ...
   ],
+  "globals": [
+    {
+      "metadata-name": "metadata-name-from-project-model", # What the metadata is called in the project model. E.g. "annotation" or "certainty"
+      "global-id": "a-metadata-id",
+      "label": "A label that appears any time you modify/view the certainty/annotation/other metadata",
+      "component": "name-of-component-to-use", # Same as above fields
+      "type-returned": "project-name::Type", # This should exactly match the type from the project model.
+      "documentation": "<p> More HTML </p>", #This isn't part of FAIMS2
+      "component-parameters": {} #Same as above
+    }
+  ]
   "views": [
     {
       "view-id": "a-view-id",
