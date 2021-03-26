@@ -12,7 +12,8 @@
 ## Semantics
 
 * A datum corresponds to the data for 1 'submission'. This is submitted by 1 person, on one device.
-* A datum might also correspond to 1 'submission' that overwrites a previous one. In such a case, the datum has the same CouchDB `"_id"` field, but differ in the `"_rev"` field.
+* A datum has a list of CouchDB `_id` linking to other datums that are the 'history' of this submission
+* Historical datums are those that correspond to a submission which now has a more recent version in the DB. These are modified to point to the datum which overwrite it (This creates a linked list, which may be terrible for performance. TO investigate)
 * Datums have metadata:  "date" and "person"
 * Datums require ONE project model schema id *with revision id*. This defines the types and metadatas allowable.
 * Datums have a `"type"`, any namespaced type (possibly a faims builtin type),
