@@ -68,4 +68,4 @@ Some settings on types we may want are:
 Currently I'm using "Type(value,...)" all over the place, it would be useful to find a nice was to write this in a more expanded JSON form (rather than the custom DSL I've got currently...).
 
 ## initial passes at using the new project model encoding for the primary models
-* [Oral History](./oral-history-example.md)
+* [Oral History](./oral-history-example)

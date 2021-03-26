@@ -35,4 +35,4 @@ change in default in the project spec will change values that were already set t
 * There is no default 'namespace', all types must be qualified even if they are defined in the corresponding project schema.
 
 ## initial passes at using the new data model encoding for the primary models
-* [Oral History](./oral-history-data-example.md)
+* [Oral History](./oral-history-data-example)

@@ -133,7 +133,7 @@ the whole system, the laptop server seems like the better option (and
 then can be reused for the custom device). Given we'd want this to run
 on as many different systems as possible, we'd likely look at running
 the system in docker. However, this assumes users have permission to
-install docker/software in general. Referencing [Networking setup for FAIMS](./networking-setup-for-faims.md),
+install docker/software in general. Referencing [Networking setup for FAIMS](./networking-setup-for-faims),
 the preference for systems would be Unix/Linux > MacOS > Windows
 (based on the fact that setup would be easier if the system running the
 server was also providing the WiFi networking). There are definite

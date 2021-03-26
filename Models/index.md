@@ -14,9 +14,9 @@ Here's the whiteboard of how they are related (Substitute Project Model for Proj
 
 Both the Project Specification (the what) and the GUI Specification (the how) are needed to specify the forms that make up a project (a "module" in FAIMS 2.6 parlance). The Project Specification specifies the properties of the type of the data, and how to validate the researcher input. The individual Project Specification and GUI Specification for a particular project both need to be directly encoded into the database (as both are created and modified by the project lead), so that such information can be propagated between devices (the Data Model is abstract, and set by the developers, and hence does not need to be directly encoded into the database).
 
-James has tried using https://typeschema.org/ to encode the Project Specification, [but found it somewhat cumbersome](./typeschema.md). The consensus (given we'd need a custom layer to generate forms anyway), is having something custom that fits our need is better that trying to hack our way around some other system (e.g. https://json-schema.org/ or TypeSchema). We need to think about how best to encode the Project Specification. See [here](./possible_project_model_schema.md) for an initial design of a custom solution for the Project Specification.
+James has tried using https://typeschema.org/ to encode the Project Specification, [but found it somewhat cumbersome](./typeschema). The consensus (given we'd need a custom layer to generate forms anyway), is having something custom that fits our need is better that trying to hack our way around some other system (e.g. https://json-schema.org/ or TypeSchema). We need to think about how best to encode the Project Specification. See [here](./possible_project_model_schema) for an initial design of a custom solution for the Project Specification.
 
-James also had a vague stab at a [GUI model system](./possible-gui-model.md),
+James also had a vague stab at a [GUI model system](./possible-gui-model),
 though this is a very rough version.
 
-Aidan has added examples for what he envisions the data to look like [here](./possible_data_model_schema.md), with [oral history example](./oral-history-data-example.md). Aidan has also added onto the project model where he has seen deficiencies
+Aidan has added examples for what he envisions the data to look like [here](./possible_data_model_schema), with [oral history example](./oral-history-data-example). Aidan has also added onto the project model where he has seen deficiencies
