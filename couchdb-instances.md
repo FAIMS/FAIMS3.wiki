@@ -2,13 +2,15 @@
 
 ## Directory - Baked-in URL
 The FAIMS app will come with a predefined server URL, e.g. `faims3.fedarch.org:5984/directory`
-This 'directory' stores a list of publically listable (They may be private) FAIMS instances with 
-*users* or *projects*.
+This 'directory' stores a list of publically listable (They may be private) FAIMS instances
 
 This predefined server URL will be changeable in the app, hidden behind a settings wall,
 but it is anticipated not to be necessary.
 
-Each document has the following:
+# Instances
+
+The directory contains a list of instances.
+Each document of the directory has the following:
 * `"name"`
 * `"description"`
 * `"people_db"`: Either a server type subdocument, or null if the authentication of this instance is done worldwide using the worldwide users DB.
@@ -21,15 +23,9 @@ Each 'server' type subdocument has the following members:
 * `"lan"`
 * `"db_name"`
 
-### Default
-As a fallback, there should be a document with id `"default"` in the `directory` db.
-This is required to contain `"people_db"`, `"projects_db"` and `"devices_db"`, which is
-used by default if any of the respective elements is not set for a specific FAIMS instance
+_It is assumed that all 'server' type subdocuments only appear in the one instance._ Breaking this assumption, however, just means the Pouch clients connect multiple times to the same server. So no big deal. But the intended use case is that everyone who wants anything 'custom' for FAIMS will have a single *instance* object on the directory.
 
-This setup allows people to have their own projects db whilst using the people_db fallback
-from the directory's `"default"`
-
-# Example
+## Example
 
 ```json
 {
@@ -56,3 +52,26 @@ from the directory's `"default"`
   }
 }
 ```
+
+## Default instance
+As a fallback, there should be a document with id `"default"` in the `directory` db.
+This is required to contain `"people_db"`, `"projects_db"` and `"devices_db"`, which is
+used by default if any of the respective elements is not set for a specific FAIMS instance
+
+This setup allows people to have their own projects db whilst using the people_db fallback
+from the directory's `"default"`
+
+# Client side - Active projects
+On the client-side of things, clients need to keep track of what projects they're part of,
+(and device credentials are stored in this database for convenience, too)
+
+To do this, they have a *active* projects database, **not synced to anything**.
+
+This list is essentially an instance/project pair. Specifically, each doc has:
+* **Device login information** (`username`, `password`). This should be the same for all active projects on the same instance
+* `instance_id`: indexes the *directory*
+* `project_id`: indexes the instance's `"projects_db"`'s database
+* `_id` (AKA `active_id`): String of the `instance_id` concatenated to `project_id`
+
+For every project, the client has a database named `project_${active_id}`, holding the actual data.
+And for every instance, the client has a databases named `projects_${instance_id}`, people_${instance_id}`,  holding the project schemas, people data, 
