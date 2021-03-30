@@ -75,3 +75,9 @@ This list is essentially an instance/project pair. Specifically, each doc has:
 
 For every project, the client has a database named `project_${active_id}`, holding the actual data.
 And for every instance, the client has a databases named `projects_${instance_id}`, people_${instance_id}`,  holding the project schemas, people data, 
+
+# Projects
+The project schemas are stored in a *Projects* database, which you can access using a host:port/db_name from the `"projects_db"` of your instance.
+
+Each one has an `"_id"` (used by the  *Active Projects* DB), and an optional `"connection"` member,
+defaulting to `projects_db_host:projects_db_port/project_name `
