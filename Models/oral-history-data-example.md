@@ -38,83 +38,170 @@ define differently namespace'd types.)
 
   "data": {
     // The interviewer happens to be the same user as the creator
-    "interviewer": "44ebabfa7c9fd463be987bddac02c946",
-    "location": [-39.919023, 121.9012392], //Latitude & Longitude
-    "interview-start-time": 1634703436, // Unix Timestamp
-    "interview-end-time":   1634704636, // Unix Timestamp
+    "interviewer":{
+      "data": "44ebabfa7c9fd463be987bddac02c946",
+      "type": "Interviewer"
+    },
+    "location":{
+      "data": [-39.919023, 121.9012392], //Latitude & Longitude
+      "type": "Location"
+    },
+    "interview-start-time":{
+      "data": 1634703436, // Unix Timestamp
+      "type": "faims-core::DateTime"
+    },
+    "interview-end-time":{
+      "data":   1634704636, // Unix Timestamp
+      "type": "faims-core::DateTime"
+    },
     // "recording" is an attachment of the same name.
     // Since attachment names are URL encoded when used, they can contain any character, so there's no need for indirection.
     "participant": {
-      "notes": "Please follow up interview this person!",
-      "participant-details": {
-        "name": "John A. Smith",
-        "gender": "male",
-        // "consent-form" is an attachment of the same name.
-      },
-      "interview-qa": {
-        "mother": {
-          "birth-region": "Macedonia",
-          "birth-village": "Vatolakkos",
-          "did-migrate": "MIGRATED",
-          "migration-time": "1985",
-          "had-occupation": true,
-          "occupation": "Shop Owner",
-          "had-occupation": "HAD_OCCUPATION"
+      "type": "Participant",
+      "data": {
+        "notes": {
+          "type": "faims-core::String",
+          "data": "Please follow up interview this person!"
         },
-        "father": {
-          "birth-region": "Peloponnese",
-          "birth-village": "Alykes",
-          // MIGRATED is a possible value, but "DIDN'T MIGRATE" isn't, nor is null specifically.
-          // Perhaps we should have a "required" boolean in the project specs
-          "did-migrate": null,
-          "migration-time": null,
-          "occupation": "Unemployed"
+        "participant-details": {
+          "type": "ParticipantDetails",
+          "data": {
+            "name": {
+              "annotation": {
+                "type": "faims-core::String",
+                "data": "What a nice name"
+              },
+              "type": "faims-core::String",
+              "data": "John A. Smith"
+            },
+            "gender": {
+              "type": "faims-core::String",
+              "data": "male"
+            },
+            // "consent-form" is an attachment of the same name.
+            "consent-form": {
+              "type": "faims-attach::ConsentForm"
+            }
+          }
         },
-        "parent-location": {
-          "state": "New South Wales",
-          "city": "Sydney"
-        },
-        "birth-location": {
-          "state": "Western Australia",
-          "city": "Perth"
-        },
-        "education": {
-            "school-state": "New South Wales",
-            "school-city": "Sydney",
-            "university": "University of Technology, Sydney"
-        },
-        "occupation": "Teacher",
-        "discrimination": "Yes"
+        "interview-qa": {
+          "type": "InterviewQA",
+          "data": {
+            "mother": {
+              "type": "MotherDetails",
+              "data": {
+                "birth-region": {
+                  "type": "BirthRegion",
+                  "data": "Macedonia"
+                },
+                "birth-village": {
+                  "type": "faims-core::String",
+                  "data": "Vatolakkos"
+                },
+                "did-migrate": {
+                  "type": "DidMigrate",
+                  "data": "MIGRATED"
+                },
+                "migration-time": {
+                  "type": "faims-core::String",
+                  "data": "1985"
+                },
+                "occupation": {
+                  "type": "faims-core::String",
+                  "data": "Shop Owner"
+                },
+                "had-occupation": {
+                  "type": "HadOccupation",
+                  "data": "HAD_OCCUPATION"
+                }
+              }
+            },
+            "father": {
+              "type": "FatherDetails",
+              "data": {
+                "birth-region": {
+                  "type": "BirthRegion",
+                  "data": "Peloponnese"
+                },
+                "birth-village": {
+                  "type": "faims-core::String",
+                  "data": "Alykes"
+                },
+                // MIGRATED is a possible value, but "DIDN'T MIGRATE" isn't, nor is null specifically.
+                // Perhaps we should have a "required" boolean in the project specs
+                "did-migrate": {
+                  "type": "DidMigrate",
+                  "data": null
+                },
+                "migration-time": {
+                  "type": "faims-core::String",
+                  "data": null
+                },
+                "occupation": {
+                  "type": "faims-core::String",
+                  "data": "Unemployed"
+                }
+              },
+              "certainty": {
+                "type": "faims-core::Number",
+                "data": 0.7
+              }
+            },
+            "parent-location": {
+              "type": "ParentLocation",
+              "data": {
+                "state": {
+                  "type": "State",
+                  "data": "New South Wales"
+                },
+                "city": {
+                  "type": "faims-core::String",
+                  "data": "Sydney"
+                }
+              }
+            },
+            "birth-location": {
+              "type": "BirthLocation",
+              "data": {
+                "state": {
+                  "type": "State",
+                  "data": "Western Australia"
+                },
+                "city": {
+                  "type": "faims-core::String",
+                  "data": "Perth"
+                }
+              }
+            },
+            "education": {
+              "type": "Education",
+              "data": {
+                "school-state": {
+                  "type": "State",
+                  "data": "New South Wales"
+                },
+                "school-city": {
+                  "type": "faims-core::String",
+                  "data": "Sydney"
+                },
+                "university": {
+                  "type": "faims-core::String",
+                  "data": "University of Technology, Sydney"
+                }
+              }
+            },
+            "occupation": {
+              "type": "faims-core::String",
+              "data": "Teacher"
+            },
+            "discrimination": {
+              "type": "Discrimination",
+              "data": "Yes"
+            }
+          }
+        }
       }
     }
   },
-  "metas": {
-    "Annotation": {
-      /* These keys are https://tools.ietf.org/html/rfc6901 JSON Pointers 
-       * 
-       * (We aren't using JSONPaths because, as far as I can tell, they aren't properly standardized,
-       * They are too powerful (We don't need multiple objects from 1 path) and allows for the 
-       * possibility of 2 "Certainty" values to apply to the exact same data
-
-       * How JSON pointers work:
-       *     Escapes: ~0 becomes '~', and ~1 becomes '/' 
-       *     /path/to/array[number] only supports decimal numbers, not hexadecimal, negatives or reals.
-       *     Unicode normalisation is NOT PERFORMED to match the pointer.
-       *         This should pose no problems, as long as any normalisation of the data
-       *         or the metadata is done at the same time. I.e. in the same document
-
-       * How we're 'violating' the JSON pointers spec:
-       *     /path/to/array[-] indicies are NOT supported.
-       *     These paths start from the "data" subdocument. e.g. "/participant/notes" 
-       *         as one of these elements actually refers to "/data/participant/notes" of this DB doc.
-       */
-      "/participant/participant-details/name": "What a nice name", // Since the "annotation" meta is defined as a faims-core::String
-    },
-    "Certainty": {
-      // Note how we don't just annotate the 'leaves', but compound class types as well:
-      // This may prove to be the wrong way to go about things.
-      "/participant/interview-qa/father": 0.7
-    }
-  }
 }
 ```
