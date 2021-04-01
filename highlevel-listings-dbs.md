@@ -53,13 +53,16 @@ Instead, for security, it references 2 other DBs: the *MetaDB* and the *DataDB*,
 2 databases that created for every project, not shared.
 The `"_id"` of a projects listing object is used by the *Active Projects* DB
 
+* When omitted, the "data_db" connection defaults to a database named `"data-`projects object's _id`"`
+* When omitted, the "metadata_db" connection defaults to a database named `"metadata-`projects object's _id`"`
+
 ```jsonc
 {
   "_id": "lake_mungo",
   "data_db": {
     "host": "...",
     "port": "...",
-    "db_name": "7h2weoniaso9" //can be named anything
+    "db_name": "7h2weoniaso9" //can be named anything`
   },
   "metadata_db": {
     "host": "...",
