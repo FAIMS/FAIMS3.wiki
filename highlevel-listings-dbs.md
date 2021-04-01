@@ -48,7 +48,7 @@ If any of the above host:port/db_names are not given, they default to the corres
 # Projects DB
 
 The "projects_db" on a Listings object referrs to the projects DB
-This projects DB contains almost no information about a project.
+This *Project Object* contains almost no information about a project.
 Instead, for security, it references 2 other DBs: the *MetaDB* and the *DataDB*,
 2 databases that created for every project, not shared.
 The `"_id"` of a projects listing object is used by the *Active Projects* DB
