@@ -1,6 +1,6 @@
 ### Users/Devices
 
-![FAIMS user authentication diagram](images/FAIMS user auth.png)
+![FAIMS user authentication diagram](images/FAIMS%20user%20auth.png)
 
 *   The validate function does access control to ensure people only modify their own entries. The validate function might be different per DB, but really, the only differences are between citizen science and regular projects.
 *   The reason we are doing devices in the /\_users DB instead of users is:
