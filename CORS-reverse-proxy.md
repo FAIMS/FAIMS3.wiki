@@ -1,3 +1,5 @@
+see https://httptoolkit.tech/blog/how-to-debug-cors-errors/ for debugging tips
+
 On NGINX, have `/etc/nginx/cors/cors.conf`:
 
 ```
