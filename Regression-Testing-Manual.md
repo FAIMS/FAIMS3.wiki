@@ -31,6 +31,9 @@ MacOS: MacBook Pro (?)
 4. Test edit existing record (offline).
 5. Concurrent editing (conflicts) - both online.
 6. Concurrent editing - offline. 
-7. Test create new notebook.
-8. Test edit notebook.
+7. Test delete records (online).
+8. Test delete records (offline).
+9. Test create new notebook.
+10. Test edit notebook.
+11. Test delete notebook.
 
