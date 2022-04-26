@@ -10,7 +10,7 @@ As of 20220426:
 
 To get a development version up, running off of dev.db.faims.edu.au and dev.conductor.faims.edu.au:
 ```{.bash}
-$ source server_configs/dev.sh
+source server_configs/dev.sh
 ```
 
 For production servers, inspect the environment variables in above and https://github.com/FAIMS/FAIMS3-Docker
