@@ -2,6 +2,7 @@ to deploy a couch instances as expected by the app:
 
 We haven't made a database creation tool, to deploy the whole couch make a db named "directory",  "projects", "people"
 In directory add an object:
+
 ```json {
   "_id": "default",
   "name": "Default instance",
@@ -20,7 +21,8 @@ In directory add an object:
     "lan": true,
     "db_name": "projects"
   }
-}```
+}
+```
 
 Then for each project, add into the "projects" db using this template:
 
