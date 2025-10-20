@@ -1,1 +1,0 @@
-https://faimsproject.atlassian.net/wiki/spaces/FAIMS3/pages/137003009/FAIMS3+Web+App+build+environment+variables
